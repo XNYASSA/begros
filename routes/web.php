@@ -12,6 +12,12 @@ Route::get('/', function () {
 // Contact form
 Route::post('/contact', [App\Http\Controllers\ContactController::class, 'store'])->name('contact.store');
 
+// Hotel booking request
+Route::post('/hotel-booking', [App\Http\Controllers\HotelBookingController::class, 'store'])->name('hotel-booking.store');
+
+// Quotation request
+Route::post('/quotation', [App\Http\Controllers\QuotationController::class, 'store'])->name('quotation.store');
+
 // Test route - vérifie que les données arrivent bien
 Route::post('/contact-test', function (\Illuminate\Http\Request $request) {
     $validated = $request->validate([

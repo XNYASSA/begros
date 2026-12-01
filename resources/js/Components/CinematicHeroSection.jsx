@@ -1,8 +1,10 @@
 import { useRef, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { MagneticButton } from './MagneticButton';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 export function CinematicHeroSection() {
+  const { t } = useLanguage();
   const sectionRef = useRef(null);
   const [scale, setScale] = useState(1);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -33,7 +35,7 @@ export function CinematicHeroSection() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const mainText = "Basés à Douala, opérationnels dans toute la CEMAC";
+  const mainText = t('cinematic.mainText');
   const letters = mainText.split('');
 
   // Calculate letter opacity based on scroll progress
@@ -99,8 +101,7 @@ export function CinematicHeroSection() {
             transform: `translateY(${(1 - contentOpacity) * 20}px)`,
           }}
         >
-          Avec nos bureaux stratégiquement situés à Douala et nos opérations couvrant l'ensemble
-          de la région CEMAC, nous sommes prêts à servir vos opérations aériennes.
+          {t('cinematic.subtitle')}
         </motion.p>
 
         {/* CTA Button */}
@@ -116,7 +117,7 @@ export function CinematicHeroSection() {
               whileTap={{ scale: 0.95 }}
               className="bg-begros-orange hover:bg-orange-600 text-white px-10 py-4 rounded-full font-bold text-lg transition duration-300 shadow-lg"
             >
-              Explorer nos régions
+              {t('cinematic.cta')}
             </motion.button>
           </MagneticButton>
         </motion.div>

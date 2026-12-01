@@ -1,0 +1,35 @@
+services:
+  app:
+    build:
+      context: .
+      target: app
+    container_name: begros_app
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - storage_data:/var/www/html/storage
+      - database_data:/var/www/html/database
+    networks:
+      - begros_net
+
+  web:
+    build:
+      context: .
+      target: web
+    container_name: begros_web
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "8080:80"
+    networks:
+      - begros_net
+
+volumes:
+  storage_data:
+  database_data:
+
+networks:
+  begros_net:
+    driver: bridge

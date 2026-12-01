@@ -1,24 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MagneticButton } from './MagneticButton';
-
-const slides = [
-    {
-        image: '/images/hero1.jpeg',
-        title: 'Votre partenaire de confiance',
-        subtitle: 'pour l\'assistance au Cameroun et en Afrique Centrale',
-    },
-    {
-        image: '/images/hero2.jpeg',
-        title: 'Excellence opérationnelle',
-        subtitle: 'Service de classe mondiale en Afrique',
-    },
-    {
-        image: '/images/avion-jet.jpg',
-        title: 'Fiabilité garantie',
-        subtitle: 'Support 24/7 pour vos opérations aériennes',
-    },
-];
+import { useLanguage } from '@/i18n/LanguageContext';
 
 const SLIDE_DURATION = 4000; // 4 secondes par slide
 const TRANSITION_DURATION = 0.4; // Durée de transition réduite
@@ -63,9 +46,28 @@ function AnimatedText({ text, delay }) {
 }
 
 export default function PremiumHeroSlider() {
+    const { t } = useLanguage();
     const [currentSlide, setCurrentSlide] = useState(0);
     const [direction, setDirection] = useState(0);
     const [autoplay, setAutoplay] = useState(true);
+
+    const slides = [
+        {
+            image: '/images/hero1.jpeg',
+            title: t('hero.slide1Title'),
+            subtitle: t('hero.slide1Subtitle'),
+        },
+        {
+            image: '/images/hero2.jpeg',
+            title: t('hero.slide2Title'),
+            subtitle: t('hero.slide2Subtitle'),
+        },
+        {
+            image: '/images/avion-jet.jpg',
+            title: t('hero.slide3Title'),
+            subtitle: t('hero.slide3Subtitle'),
+        },
+    ];
 
     useEffect(() => {
         if (!autoplay) return;
@@ -201,6 +203,16 @@ export default function PremiumHeroSlider() {
                         className="absolute inset-0 flex items-center justify-center"
                     >
                         <div className="text-center text-white max-w-4xl px-4 sm:px-6 lg:px-8">
+                            {/* Slogan */}
+                            <motion.p
+                                initial={{ opacity: 0, y: -10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.05, duration: 0.6 }}
+                                className="uppercase tracking-widest text-begros-orange font-semibold text-sm md:text-base mb-4"
+                            >
+                                {t('hero.slogan')}
+                            </motion.p>
+
                             {/* Title */}
                             <div className="mb-6">
                                 <h1 className="text-5xl md:text-7xl font-bold leading-tight mb-4">
@@ -228,7 +240,7 @@ export default function PremiumHeroSlider() {
                                         whileTap={{ scale: 0.95 }}
                                         className="bg-begros-orange hover:bg-orange-600 text-white px-8 py-4 rounded-full font-semibold transition duration-300 text-lg shadow-lg hover:shadow-xl"
                                     >
-                                        Commencer
+                                        {t('hero.start')}
                                     </motion.button>
                                 </MagneticButton>
                                 <MagneticButton distance={0.5}>
@@ -237,7 +249,7 @@ export default function PremiumHeroSlider() {
                                         whileTap={{ scale: 0.95 }}
                                         className="border-2 border-white hover:bg-white hover:text-begros-darkblue text-white px-8 py-4 rounded-full font-semibold transition duration-300 backdrop-blur-sm"
                                     >
-                                        En savoir plus
+                                        {t('hero.learnMore')}
                                     </motion.button>
                                 </MagneticButton>
                             </motion.div>

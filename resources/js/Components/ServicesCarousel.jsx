@@ -3,41 +3,27 @@ import { GlowCard } from '@/Components/GlowCard';
 import { ServiceModal } from '@/Components/ServiceModal';
 import { MagneticButton } from '@/Components/MagneticButton';
 import { useState } from 'react';
+import { useLanguage } from '@/i18n/LanguageContext';
 
-const services = [
-    {
-        id: 1,
-        title: 'Assistance Équipage',
-        description: 'Assistance complète pour l\'équipage incluant hôtels, transport et repas.',
-        image: '/images/reservation.jpg',
-        glowColor: 'orange',
-    },
-    {
-        id: 2,
-        title: 'Assistance Passagers',
-        description: 'Services de correspondance et assistance confortable pour vos passagers.',
-        image: '/images/assistance_passager.jpg',
-        glowColor: 'blue',
-    },
-    {
-        id: 3,
-        title: 'Services Techniques',
-        description: 'Ravitaillement, catering et services techniques spécialisés.',
-        image: '/images/recharge_carburant.jpg',
-        glowColor: 'green',
-    },
-    {
-        id: 4,
-        title: 'Opérations d\'Urgence',
-        description: 'Assistance rapide et efficace en cas de situation d\'urgence 24/7.',
-        image: '/images/permis.jpg',
-        glowColor: 'red',
-    },
+const SERVICE_META = [
+    { image: '/images/reservation.jpg', glowColor: 'orange' },
+    { image: '/images/assistance_passager.jpg', glowColor: 'blue' },
+    { image: '/images/recharge_carburant.jpg', glowColor: 'green' },
+    { image: '/images/permis.jpg', glowColor: 'red' },
 ];
 
 export function ServicesCarousel() {
+    const { t } = useLanguage();
     const [selectedService, setSelectedService] = useState(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
+
+    const services = t('services.items').map((item, index) => ({
+        id: index + 1,
+        title: item.title,
+        description: item.description,
+        image: SERVICE_META[index].image,
+        glowColor: SERVICE_META[index].glowColor,
+    }));
 
     const openModal = (service) => {
         setSelectedService(service);
@@ -105,7 +91,7 @@ export function ServicesCarousel() {
                                                     openModal(service);
                                                 }}
                                             >
-                                                Détails
+                                                {t('services.details')}
                                             </motion.button>
                                         </MagneticButton>
                                     </div>
@@ -118,7 +104,7 @@ export function ServicesCarousel() {
                 {/* Info Text */}
                 <div className="text-center mt-12 text-gray-600">
                     <p className="text-sm">
-                        ✨ Cliquez sur une carte pour en savoir plus ✨
+                        {t('services.hint')}
                     </p>
                 </div>
             </div>

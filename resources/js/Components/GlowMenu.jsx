@@ -1,45 +1,50 @@
 import { motion } from 'framer-motion';
-import { Home, Zap, Plane, Info, Mail, Menu, X } from 'lucide-react';
+import { Home, Zap, Car, Info, Mail, Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import { MagneticButton } from './MagneticButton';
+import { useLanguage } from '@/i18n/LanguageContext';
 
-const menuItems = [
-    {
-        icon: <Home className="h-5 w-5" />,
-        label: 'Accueil',
-        href: '#',
-        gradient: 'radial-gradient(circle, rgba(255, 107, 0, 0.15) 0%, rgba(255, 107, 0, 0.06) 50%, rgba(255, 107, 0, 0) 100%)',
-        iconColor: 'text-begros-orange',
-    },
-    {
-        icon: <Zap className="h-5 w-5" />,
-        label: 'Services',
-        href: '#services',
-        gradient: 'radial-gradient(circle, rgba(0, 61, 165, 0.15) 0%, rgba(0, 61, 165, 0.06) 50%, rgba(0, 61, 165, 0) 100%)',
-        iconColor: 'text-begros-blue',
-    },
-    {
-        icon: <Plane className="h-5 w-5" />,
-        label: 'Flotte',
-        href: '#fleet',
-        gradient: 'radial-gradient(circle, rgba(77, 184, 232, 0.15) 0%, rgba(77, 184, 232, 0.06) 50%, rgba(77, 184, 232, 0) 100%)',
-        iconColor: 'text-begros-lightblue',
-    },
-    {
-        icon: <Info className="h-5 w-5" />,
-        label: 'À propos',
-        href: '#about',
-        gradient: 'radial-gradient(circle, rgba(0, 29, 77, 0.15) 0%, rgba(0, 29, 77, 0.06) 50%, rgba(0, 29, 77, 0) 100%)',
-        iconColor: 'text-begros-darkblue',
-    },
-    {
-        icon: <Mail className="h-5 w-5" />,
-        label: 'Contact',
-        href: '#contact',
-        gradient: 'radial-gradient(circle, rgba(255, 107, 0, 0.15) 0%, rgba(255, 107, 0, 0.06) 50%, rgba(255, 107, 0, 0) 100%)',
-        iconColor: 'text-begros-orange',
-    },
-];
+function useMenuItems() {
+    const { t } = useLanguage();
+
+    return [
+        {
+            icon: <Home className="h-5 w-5" />,
+            label: t('nav.home'),
+            href: '#',
+            gradient: 'radial-gradient(circle, rgba(255, 107, 0, 0.15) 0%, rgba(255, 107, 0, 0.06) 50%, rgba(255, 107, 0, 0) 100%)',
+            iconColor: 'text-begros-orange',
+        },
+        {
+            icon: <Zap className="h-5 w-5" />,
+            label: t('nav.services'),
+            href: '#services',
+            gradient: 'radial-gradient(circle, rgba(0, 61, 165, 0.15) 0%, rgba(0, 61, 165, 0.06) 50%, rgba(0, 61, 165, 0) 100%)',
+            iconColor: 'text-begros-blue',
+        },
+        {
+            icon: <Car className="h-5 w-5" />,
+            label: t('nav.fleet'),
+            href: '#fleet',
+            gradient: 'radial-gradient(circle, rgba(77, 184, 232, 0.15) 0%, rgba(77, 184, 232, 0.06) 50%, rgba(77, 184, 232, 0) 100%)',
+            iconColor: 'text-begros-lightblue',
+        },
+        {
+            icon: <Info className="h-5 w-5" />,
+            label: t('nav.about'),
+            href: '#about',
+            gradient: 'radial-gradient(circle, rgba(0, 29, 77, 0.15) 0%, rgba(0, 29, 77, 0.06) 50%, rgba(0, 29, 77, 0) 100%)',
+            iconColor: 'text-begros-darkblue',
+        },
+        {
+            icon: <Mail className="h-5 w-5" />,
+            label: t('nav.contact'),
+            href: '#contact',
+            gradient: 'radial-gradient(circle, rgba(255, 107, 0, 0.15) 0%, rgba(255, 107, 0, 0.06) 50%, rgba(255, 107, 0, 0) 100%)',
+            iconColor: 'text-begros-orange',
+        },
+    ];
+}
 
 const itemVariants = {
     initial: { rotateX: 0, opacity: 1 },
@@ -83,6 +88,7 @@ const sharedTransition = {
 
 export default function GlowMenu() {
     const [isOpen, setIsOpen] = useState(false);
+    const menuItems = useMenuItems();
 
     return (
         <>

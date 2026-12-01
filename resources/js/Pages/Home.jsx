@@ -4,59 +4,114 @@ import { ServicesCarousel } from '@/Components/ServicesCarousel';
 import { MagneticButton } from '@/Components/MagneticButton';
 import { AfricaMapAnimation } from '@/Components/AfricaMapAnimation';
 import { CinematicHeroSection } from '@/Components/CinematicHeroSection';
-import { CheckCircle, Star, Download, Send, Users, Globe, Clock, Shield, Phone, Mail, MapPin } from 'lucide-react';
+import { TestimonialCarousel } from '@/Components/ui/testimonial';
+import { TESTIMONIALS_CAROUSEL_DATA } from '@/Data/testimonialsCarouselData';
+import { HOTEL_PARTNERS } from '@/Data/hotelPartners';
+import { useLanguage } from '@/i18n/LanguageContext';
+import {
+    CheckCircle, Download, Send, Users, Globe, Clock, Shield, Phone, Mail, MapPin,
+    Car, Compass, Siren, UserCheck, Hotel, BedDouble, FileText,
+} from 'lucide-react';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 
 export default function Home() {
-    const [formData, setFormData] = useState({
-        name: '',
-        email: '',
-        phone: '',
-        subject: '',
-        message: '',
+    const { t } = useLanguage();
+
+    // ---------------- Contact form ----------------
+    const [contactData, setContactData] = useState({
+        name: '', email: '', phone: '', subject: '', message: '',
     });
 
-
-    const handleFormChange = (e) => {
+    const handleContactChange = (e) => {
         const { name, value } = e.target;
-        setFormData(prev => ({ ...prev, [name]: value }));
+        setContactData((prev) => ({ ...prev, [name]: value }));
     };
 
-    const handleFormSubmit = async (e) => {
+    const handleContactSubmit = async (e) => {
         e.preventDefault();
-        console.log('📤 Données du formulaire:', formData);
-
         try {
             const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content || '';
-            console.log('🔐 CSRF Token:', csrfToken ? '✅ Présent' : '❌ Absent');
-
             const response = await fetch('/contact', {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': csrfToken,
-                },
-                body: JSON.stringify(formData),
+                headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': csrfToken },
+                body: JSON.stringify(contactData),
             });
-
-            console.log('📨 Status réponse:', response.status);
             const data = await response.json();
-            console.log('📬 Réponse serveur:', data);
-
             if (data.success) {
                 alert('✅ ' + data.message);
-                setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
+                setContactData({ name: '', email: '', phone: '', subject: '', message: '' });
             } else {
                 alert('❌ ' + data.message);
             }
         } catch (error) {
-            console.error('❌ Erreur réseau:', error);
-            alert('❌ Une erreur est survenue lors de l\'envoi du message. Veuillez réessayer.');
+            alert('❌ ' + t('hotelBooking.error'));
         }
     };
 
-    const whatsappLink = "https://wa.me/237677988929";
+    // ---------------- Hotel booking form ----------------
+    const [hotelData, setHotelData] = useState({
+        name: '', email: '', phone: '', destination: '', checkin: '', checkout: '', guests: '1', notes: '',
+    });
+
+    const handleHotelChange = (e) => {
+        const { name, value } = e.target;
+        setHotelData((prev) => ({ ...prev, [name]: value }));
+    };
+
+    const handleHotelSubmit = async (e) => {
+        e.preventDefault();
+        try {
+            const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content || '';
+            const response = await fetch('/hotel-booking', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': csrfToken },
+                body: JSON.stringify(hotelData),
+            });
+            const data = await response.json();
+            if (data.success) {
+                alert('✅ ' + t('hotelBooking.success'));
+                setHotelData({ name: '', email: '', phone: '', destination: '', checkin: '', checkout: '', guests: '1', notes: '' });
+            } else {
+                alert('❌ ' + t('hotelBooking.error'));
+            }
+        } catch (error) {
+            alert('❌ ' + t('hotelBooking.error'));
+        }
+    };
+
+    // ---------------- Quotation (devis) form ----------------
+    const [quoteData, setQuoteData] = useState({
+        name: '', email: '', phone: '', company: '', service_type: '', currency: 'EUR', budget: '', special_requests: '',
+    });
+
+    const handleQuoteChange = (e) => {
+        const { name, value } = e.target;
+        setQuoteData((prev) => ({ ...prev, [name]: value }));
+    };
+
+    const handleQuoteSubmit = async (e) => {
+        e.preventDefault();
+        try {
+            const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content || '';
+            const response = await fetch('/quotation', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': csrfToken },
+                body: JSON.stringify(quoteData),
+            });
+            const data = await response.json();
+            if (data.success) {
+                alert('✅ ' + t('quotation.success'));
+                setQuoteData({ name: '', email: '', phone: '', company: '', service_type: '', currency: 'EUR', budget: '', special_requests: '' });
+            } else {
+                alert('❌ ' + t('quotation.error'));
+            }
+        } catch (error) {
+            alert('❌ ' + t('quotation.error'));
+        }
+    };
+
+    const whatsappLink = 'https://wa.me/237677988929';
 
     return (
         <MainLayout>
@@ -69,23 +124,23 @@ export default function Home() {
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
                         <div className="flex flex-col items-center">
                             <Clock size={32} className="mb-2 text-begros-lightblue" />
-                            <h3 className="font-semibold">Assistance 24/7</h3>
-                            <p className="text-sm text-gray-200">Support constant</p>
+                            <h3 className="font-semibold">{t('reassurance.support')}</h3>
+                            <p className="text-sm text-gray-200">{t('reassurance.supportDesc')}</p>
                         </div>
                         <div className="flex flex-col items-center">
                             <Globe size={32} className="mb-2 text-begros-lightblue" />
-                            <h3 className="font-semibold">Zone CEMAC</h3>
-                            <p className="text-sm text-gray-200">Couverture complète</p>
+                            <h3 className="font-semibold">{t('reassurance.cemac')}</h3>
+                            <p className="text-sm text-gray-200">{t('reassurance.cemacDesc')}</p>
                         </div>
                         <div className="flex flex-col items-center">
                             <Users size={32} className="mb-2 text-begros-lightblue" />
-                            <h3 className="font-semibold">Équipe Expérimentée</h3>
-                            <p className="text-sm text-gray-200">Professionnels agréés</p>
+                            <h3 className="font-semibold">{t('reassurance.team')}</h3>
+                            <p className="text-sm text-gray-200">{t('reassurance.teamDesc')}</p>
                         </div>
                         <div className="flex flex-col items-center">
                             <Shield size={32} className="mb-2 text-begros-lightblue" />
-                            <h3 className="font-semibold">Normes Respectées</h3>
-                            <p className="text-sm text-gray-200">Certifications actuelles</p>
+                            <h3 className="font-semibold">{t('reassurance.standards')}</h3>
+                            <p className="text-sm text-gray-200">{t('reassurance.standardsDesc')}</p>
                         </div>
                     </div>
                 </div>
@@ -95,72 +150,173 @@ export default function Home() {
             <section id="services" className="py-16 bg-gray-50">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
                     <div className="text-center">
-                        <h2 className="text-4xl font-bold text-begros-darkblue mb-4">
-                            Une assistance de vol complète
-                        </h2>
-                        <p className="text-lg text-gray-600">
-                            Services spécialisés pour les opérations aériennes en Afrique
-                        </p>
+                        <h2 className="text-4xl font-bold text-begros-darkblue mb-4">{t('services.title')}</h2>
+                        <p className="text-lg text-gray-600">{t('services.subtitle')}</p>
                     </div>
                 </div>
-
                 <ServicesCarousel />
             </section>
 
             {/* ==================== CINEMATIC HERO SECTION ==================== */}
             <CinematicHeroSection />
 
-            {/* ==================== WHY US SECTION ==================== */}
-            <section id="fleet" className="py-20 bg-white">
+            {/* ==================== HOSTESSES SECTION ==================== */}
+            <section id="hostesses" className="py-20 bg-white">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-                        {/* Gauche: Carte Afrique Interactive Animée */}
+                        <div>
+                            <h2 className="text-4xl font-bold text-begros-darkblue mb-4">{t('hostesses.title')}</h2>
+                            <p className="text-lg text-gray-600 mb-8">{t('hostesses.subtitle')}</p>
+                            <div className="space-y-6">
+                                <div className="flex gap-4 items-start">
+                                    <UserCheck size={24} className="text-begros-orange flex-shrink-0 mt-1" />
+                                    <div>
+                                        <h4 className="font-semibold text-begros-darkblue mb-1">{t('hostesses.point1Title')}</h4>
+                                        <p className="text-gray-600">{t('hostesses.point1Desc')}</p>
+                                    </div>
+                                </div>
+                                <div className="flex gap-4 items-start">
+                                    <Globe size={24} className="text-begros-orange flex-shrink-0 mt-1" />
+                                    <div>
+                                        <h4 className="font-semibold text-begros-darkblue mb-1">{t('hostesses.point2Title')}</h4>
+                                        <p className="text-gray-600">{t('hostesses.point2Desc')}</p>
+                                    </div>
+                                </div>
+                                <div className="flex gap-4 items-start">
+                                    <Clock size={24} className="text-begros-orange flex-shrink-0 mt-1" />
+                                    <div>
+                                        <h4 className="font-semibold text-begros-darkblue mb-1">{t('hostesses.point3Title')}</h4>
+                                        <p className="text-gray-600">{t('hostesses.point3Desc')}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <MagneticButton distance={0.5}>
+                                <a href="#quotation" className="inline-block mt-8 bg-begros-orange hover:bg-orange-600 text-white px-8 py-3 rounded-full font-semibold transition duration-300">
+                                    {t('hostesses.cta')}
+                                </a>
+                            </MagneticButton>
+                        </div>
+                        <div className="rounded-2xl overflow-hidden shadow-xl h-96">
+                            <img src="/images/assistance_passager.jpg" alt="Hôtesses Begro's Group" className="w-full h-full object-cover" />
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* ==================== PREMIUM FLEET SECTION ==================== */}
+            <section id="fleet" className="py-20 bg-gray-50">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                        <div className="rounded-2xl overflow-hidden shadow-xl h-96 order-2 md:order-1">
+                            <img src="/images/reservation.jpg" alt="Flotte premium Begro's Group" className="w-full h-full object-cover" />
+                        </div>
+                        <div className="order-1 md:order-2">
+                            <h2 className="text-4xl font-bold text-begros-darkblue mb-4">{t('fleet.title')}</h2>
+                            <p className="text-lg text-gray-600 mb-8">{t('fleet.subtitle')}</p>
+                            <div className="space-y-6">
+                                <div className="flex gap-4 items-start">
+                                    <Car size={24} className="text-begros-blue flex-shrink-0 mt-1" />
+                                    <div>
+                                        <h4 className="font-semibold text-begros-darkblue mb-1">{t('fleet.point1Title')}</h4>
+                                        <p className="text-gray-600">{t('fleet.point1Desc')}</p>
+                                    </div>
+                                </div>
+                                <div className="flex gap-4 items-start">
+                                    <UserCheck size={24} className="text-begros-blue flex-shrink-0 mt-1" />
+                                    <div>
+                                        <h4 className="font-semibold text-begros-darkblue mb-1">{t('fleet.point2Title')}</h4>
+                                        <p className="text-gray-600">{t('fleet.point2Desc')}</p>
+                                    </div>
+                                </div>
+                                <div className="flex gap-4 items-start">
+                                    <Globe size={24} className="text-begros-blue flex-shrink-0 mt-1" />
+                                    <div>
+                                        <h4 className="font-semibold text-begros-darkblue mb-1">{t('fleet.point3Title')}</h4>
+                                        <p className="text-gray-600">{t('fleet.point3Desc')}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <MagneticButton distance={0.5}>
+                                <a href="#quotation" className="inline-block mt-8 bg-begros-blue hover:bg-begros-darkblue text-white px-8 py-3 rounded-full font-semibold transition duration-300">
+                                    {t('fleet.cta')}
+                                </a>
+                            </MagneticButton>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* ==================== SPECIAL SERVICES SECTION ==================== */}
+            <section id="special-services" className="py-20 bg-white">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="text-center mb-16">
+                        <h2 className="text-4xl font-bold text-begros-darkblue mb-4">{t('specialServices.title')}</h2>
+                        <p className="text-lg text-gray-600">{t('specialServices.subtitle')}</p>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div className="bg-gray-50 rounded-2xl p-8 text-center hover:shadow-lg transition duration-300">
+                            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-begros-orange/10 mb-6">
+                                <Compass size={32} className="text-begros-orange" />
+                            </div>
+                            <h3 className="text-xl font-bold text-begros-darkblue mb-3">{t('specialServices.terroirTitle')}</h3>
+                            <p className="text-gray-600">{t('specialServices.terroirDesc')}</p>
+                        </div>
+                        <div className="bg-gray-50 rounded-2xl p-8 text-center hover:shadow-lg transition duration-300">
+                            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-begros-blue/10 mb-6">
+                                <UserCheck size={32} className="text-begros-blue" />
+                            </div>
+                            <h3 className="text-xl font-bold text-begros-darkblue mb-3">{t('specialServices.hostessTitle')}</h3>
+                            <p className="text-gray-600">{t('specialServices.hostessDesc')}</p>
+                        </div>
+                        <div className="bg-gray-50 rounded-2xl p-8 text-center hover:shadow-lg transition duration-300">
+                            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-red-500/10 mb-6">
+                                <Siren size={32} className="text-red-500" />
+                            </div>
+                            <h3 className="text-xl font-bold text-begros-darkblue mb-3">{t('specialServices.ambulanceTitle')}</h3>
+                            <p className="text-gray-600">{t('specialServices.ambulanceDesc')}</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* ==================== WHY US / ABOUT SECTION ==================== */}
+            <section id="about" className="py-20 bg-gray-50">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                         <div className="flex justify-center">
                             <div className="bg-begros-darkblue text-white p-8 rounded-lg w-full max-w-md overflow-hidden">
-                                <h3 className="text-2xl font-bold mb-6 text-center">ZONE CEMAC</h3>
+                                <h3 className="text-2xl font-bold mb-6 text-center">{t('whyUs.zoneTitle')}</h3>
                                 <div className="rounded-lg h-80 overflow-hidden relative bg-gray-800">
                                     <AfricaMapAnimation />
                                 </div>
                             </div>
                         </div>
-
-                        {/* Droite: Bullet points */}
                         <div>
-                            <h2 className="text-4xl font-bold text-begros-darkblue mb-8">
-                                Là où d'autres improvisent, nous livrons
-                            </h2>
+                            <h2 className="text-4xl font-bold text-begros-darkblue mb-8">{t('whyUs.title')}</h2>
                             <div className="space-y-6">
                                 <div className="flex gap-4 items-start">
                                     <CheckCircle size={24} className="text-begros-orange flex-shrink-0 mt-1" />
                                     <div>
-                                        <h4 className="font-semibold text-begros-darkblue mb-2">Expertise locale</h4>
-                                        <p className="text-gray-600">
-                                            Connaissance approfondie des réglementations et procédures régionales
-                                        </p>
+                                        <h4 className="font-semibold text-begros-darkblue mb-2">{t('whyUs.expertiseTitle')}</h4>
+                                        <p className="text-gray-600">{t('whyUs.expertiseDesc')}</p>
                                     </div>
                                 </div>
                                 <div className="flex gap-4 items-start">
                                     <CheckCircle size={24} className="text-begros-orange flex-shrink-0 mt-1" />
                                     <div>
-                                        <h4 className="font-semibold text-begros-darkblue mb-2">Réactivité garantie</h4>
-                                        <p className="text-gray-600">
-                                            Response rapide et coordination efficace pour tous vos besoins opérationnels
-                                        </p>
+                                        <h4 className="font-semibold text-begros-darkblue mb-2">{t('whyUs.reactivityTitle')}</h4>
+                                        <p className="text-gray-600">{t('whyUs.reactivityDesc')}</p>
                                     </div>
                                 </div>
                                 <div className="flex gap-4 items-start">
                                     <CheckCircle size={24} className="text-begros-orange flex-shrink-0 mt-1" />
                                     <div>
-                                        <h4 className="font-semibold text-begros-darkblue mb-2">Personnel certifié</h4>
-                                        <p className="text-gray-600">
-                                            Équipe formée et agréée selon les normes aéronautiques internationales
-                                        </p>
+                                        <h4 className="font-semibold text-begros-darkblue mb-2">{t('whyUs.certifiedTitle')}</h4>
+                                        <p className="text-gray-600">{t('whyUs.certifiedDesc')}</p>
                                     </div>
                                 </div>
                                 <div className="bg-begros-orange bg-opacity-10 border-l-4 border-begros-orange p-6 mt-8">
-                                    <p className="text-begros-darkblue font-semibold">
-                                        Basés à Douala, services de qualité dans le centre de l'Afrique
-                                    </p>
+                                    <p className="text-begros-darkblue font-semibold">{t('whyUs.basedNote')}</p>
                                 </div>
                             </div>
                         </div>
@@ -169,121 +325,194 @@ export default function Home() {
             </section>
 
             {/* ==================== TESTIMONIALS SECTION ==================== */}
-            <section className="py-20 bg-gray-50">
+            <section className="py-20 bg-gradient-to-b from-sky-300 via-sky-400 to-sky-500">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <h2 className="text-4xl font-bold text-center text-begros-darkblue mb-16">
-                        Ce que disent nos clients
-                    </h2>
+                    <div className="text-center mb-16">
+                        <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">{t('testimonials.title')}</h2>
+                        <p className="text-white text-lg opacity-90">{t('testimonials.subtitle')}</p>
+                    </div>
+                    <TestimonialCarousel
+                        testimonials={TESTIMONIALS_CAROUSEL_DATA}
+                        className="max-w-4xl mx-auto"
+                        showArrows={true}
+                        showDots={true}
+                    />
+                </div>
+            </section>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                        {/* Témoignage 1 */}
-                        <div className="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition duration-300">
-                            <div className="flex gap-1 mb-4">
-                                {[...Array(5)].map((_, i) => (
-                                    <Star key={i} size={20} className="fill-begros-orange text-begros-orange" />
-                                ))}
-                            </div>
-                            <p className="text-gray-600 mb-6 italic">
-                                "Begro's Group a transformé nos opérations aériennes. Service rapide, professionnel et fiable. Une vraie référence en Afrique de l'Ouest."
-                            </p>
-                            <div className="flex items-center gap-4">
-                                <div className="w-12 h-12 bg-begros-blue rounded-full flex items-center justify-center text-white font-bold">
-                                    DK
-                                </div>
-                                <div>
-                                    <p className="font-semibold text-begros-darkblue">David Kameni</p>
-                                    <p className="text-sm text-gray-600">Directeur Opérations, Air Cargo Services</p>
-                                </div>
-                            </div>
-                        </div>
+            {/* ==================== HOTEL BOOKING SECTION ==================== */}
+            <section id="hotel-booking" className="py-20 bg-white">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="text-center mb-12">
+                        <h2 className="text-4xl font-bold text-begros-darkblue mb-4">{t('hotelBooking.title')}</h2>
+                        <p className="text-lg text-gray-600">{t('hotelBooking.subtitle')}</p>
+                    </div>
 
-                        {/* Témoignage 2 */}
-                        <div className="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition duration-300">
-                            <div className="flex gap-1 mb-4">
-                                {[...Array(5)].map((_, i) => (
-                                    <Star key={i} size={20} className="fill-begros-orange text-begros-orange" />
-                                ))}
-                            </div>
-                            <p className="text-gray-600 mb-6 italic">
-                                "Un partenaire indispensable pour les opérations en zone CEMAC. Équipe compétente, réactive et disponible 24/7 pour l'urgence."
-                            </p>
-                            <div className="flex items-center gap-4">
-                                <div className="w-12 h-12 bg-begros-lightblue rounded-full flex items-center justify-center text-white font-bold">
-                                    FN
+                    {/* Hôtels partenaires */}
+                    <div className="mb-12">
+                        <h3 className="text-xl font-semibold text-begros-darkblue mb-2 flex items-center gap-2">
+                            <Hotel size={22} className="text-begros-orange" /> {t('hotelBooking.partnersTitle')}
+                        </h3>
+                        <p className="text-sm text-gray-500 mb-6">{t('hotelBooking.partnersNote')}</p>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            {HOTEL_PARTNERS.map((hotel, index) => (
+                                <div key={index} className="rounded-xl overflow-hidden shadow-md relative h-48">
+                                    <img src={hotel.image} alt={hotel.name} className="w-full h-full object-cover" />
+                                    <div className="absolute inset-0 bg-black/50 flex flex-col justify-end p-4">
+                                        <div className="flex items-center gap-2 text-white/80 text-xs mb-1">
+                                            <BedDouble size={14} /> {hotel.city}
+                                        </div>
+                                        <p className="text-white font-semibold">{hotel.name}</p>
+                                        {hotel.comingSoon && (
+                                            <span className="inline-block mt-1 text-xs bg-begros-orange text-white px-2 py-0.5 rounded-full w-fit">
+                                                {t('hotelBooking.partnerComingSoon')}
+                                            </span>
+                                        )}
+                                    </div>
                                 </div>
-                                <div>
-                                    <p className="font-semibold text-begros-darkblue">Félix Nkongolo</p>
-                                    <p className="text-sm text-gray-600">CEO, Aviation Express</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Témoignage 3 */}
-                        <div className="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition duration-300">
-                            <div className="flex gap-1 mb-4">
-                                {[...Array(5)].map((_, i) => (
-                                    <Star key={i} size={20} className="fill-begros-orange text-begros-orange" />
-                                ))}
-                            </div>
-                            <p className="text-gray-600 mb-6 italic">
-                                "Profitabilité garantie avec Begro's. Services standards mondiaux à des coûts compétitifs. La meilleure solution pour l'Afrique centrale."
-                            </p>
-                            <div className="flex items-center gap-4">
-                                <div className="w-12 h-12 bg-begros-orange rounded-full flex items-center justify-center text-white font-bold">
-                                    RT
-                                </div>
-                                <div>
-                                    <p className="font-semibold text-begros-darkblue">Rose Talla</p>
-                                    <p className="text-sm text-gray-600">Responsable Logistique, Global Logistics</p>
-                                </div>
-                            </div>
+                            ))}
                         </div>
                     </div>
+
+                    {/* Formulaire de réservation */}
+                    <form onSubmit={handleHotelSubmit} className="bg-gray-50 rounded-lg p-8 shadow-lg grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label className="block text-sm font-semibold text-begros-darkblue mb-2">{t('hotelBooking.name')}</label>
+                            <input type="text" name="name" value={hotelData.name} onChange={handleHotelChange} required className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-begros-orange" />
+                        </div>
+                        <div>
+                            <label className="block text-sm font-semibold text-begros-darkblue mb-2">{t('hotelBooking.email')}</label>
+                            <input type="email" name="email" value={hotelData.email} onChange={handleHotelChange} required className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-begros-orange" />
+                        </div>
+                        <div>
+                            <label className="block text-sm font-semibold text-begros-darkblue mb-2">{t('hotelBooking.phone')}</label>
+                            <input type="tel" name="phone" value={hotelData.phone} onChange={handleHotelChange} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-begros-orange" />
+                        </div>
+                        <div>
+                            <label className="block text-sm font-semibold text-begros-darkblue mb-2">{t('hotelBooking.destination')}</label>
+                            <input type="text" name="destination" value={hotelData.destination} onChange={handleHotelChange} required className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-begros-orange" />
+                        </div>
+                        <div>
+                            <label className="block text-sm font-semibold text-begros-darkblue mb-2">{t('hotelBooking.checkin')}</label>
+                            <input type="date" name="checkin" value={hotelData.checkin} onChange={handleHotelChange} required className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-begros-orange" />
+                        </div>
+                        <div>
+                            <label className="block text-sm font-semibold text-begros-darkblue mb-2">{t('hotelBooking.checkout')}</label>
+                            <input type="date" name="checkout" value={hotelData.checkout} onChange={handleHotelChange} required className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-begros-orange" />
+                        </div>
+                        <div>
+                            <label className="block text-sm font-semibold text-begros-darkblue mb-2">{t('hotelBooking.guests')}</label>
+                            <input type="number" min="1" name="guests" value={hotelData.guests} onChange={handleHotelChange} required className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-begros-orange" />
+                        </div>
+                        <div className="md:col-span-2">
+                            <label className="block text-sm font-semibold text-begros-darkblue mb-2">{t('hotelBooking.notes')}</label>
+                            <textarea name="notes" value={hotelData.notes} onChange={handleHotelChange} rows="3" placeholder={t('hotelBooking.notesPlaceholder')} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-begros-orange" />
+                        </div>
+                        <div className="md:col-span-2">
+                            <MagneticButton distance={0.5}>
+                                <button type="submit" className="w-full bg-begros-orange hover:bg-orange-600 text-white py-3 rounded-full font-semibold transition duration-300 flex items-center justify-center gap-2">
+                                    <Send size={20} /> {t('hotelBooking.submit')}
+                                </button>
+                            </MagneticButton>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            {/* ==================== QUOTATION SECTION ==================== */}
+            <section id="quotation" className="py-20 bg-gray-50">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="text-center mb-12">
+                        <h2 className="text-4xl font-bold text-begros-darkblue mb-4">{t('quotation.title')}</h2>
+                        <p className="text-lg text-gray-600">{t('quotation.subtitle')}</p>
+                    </div>
+
+                    <form onSubmit={handleQuoteSubmit} className="bg-white rounded-lg p-8 shadow-lg grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+                        <div>
+                            <label className="block text-sm font-semibold text-begros-darkblue mb-2">{t('quotation.name')}</label>
+                            <input type="text" name="name" value={quoteData.name} onChange={handleQuoteChange} required className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-begros-orange" />
+                        </div>
+                        <div>
+                            <label className="block text-sm font-semibold text-begros-darkblue mb-2">{t('quotation.email')}</label>
+                            <input type="email" name="email" value={quoteData.email} onChange={handleQuoteChange} required className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-begros-orange" />
+                        </div>
+                        <div>
+                            <label className="block text-sm font-semibold text-begros-darkblue mb-2">{t('quotation.phone')}</label>
+                            <input type="tel" name="phone" value={quoteData.phone} onChange={handleQuoteChange} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-begros-orange" />
+                        </div>
+                        <div>
+                            <label className="block text-sm font-semibold text-begros-darkblue mb-2">{t('quotation.company')}</label>
+                            <input type="text" name="company" value={quoteData.company} onChange={handleQuoteChange} placeholder={t('quotation.companyPh')} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-begros-orange" />
+                        </div>
+                        <div>
+                            <label className="block text-sm font-semibold text-begros-darkblue mb-2">{t('quotation.serviceType')}</label>
+                            <select name="service_type" value={quoteData.service_type} onChange={handleQuoteChange} required className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-begros-orange bg-white">
+                                <option value="">{t('quotation.serviceTypePlaceholder')}</option>
+                                {t('quotation.serviceOptions').map((option, index) => (
+                                    <option key={index} value={option}>{option}</option>
+                                ))}
+                            </select>
+                        </div>
+                        <div className="grid grid-cols-2 gap-4">
+                            <div>
+                                <label className="block text-sm font-semibold text-begros-darkblue mb-2">{t('quotation.currency')}</label>
+                                <select name="currency" value={quoteData.currency} onChange={handleQuoteChange} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-begros-orange bg-white">
+                                    <option value="EUR">EUR €</option>
+                                    <option value="USD">USD $</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label className="block text-sm font-semibold text-begros-darkblue mb-2">{t('quotation.budget')}</label>
+                                <input type="text" name="budget" value={quoteData.budget} onChange={handleQuoteChange} placeholder={t('quotation.budgetPh')} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-begros-orange" />
+                            </div>
+                        </div>
+                        <div className="md:col-span-2">
+                            <label className="block text-sm font-semibold text-begros-darkblue mb-2">{t('quotation.specialRequests')}</label>
+                            <textarea name="special_requests" value={quoteData.special_requests} onChange={handleQuoteChange} rows="4" placeholder={t('quotation.specialRequestsPh')} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-begros-orange" />
+                        </div>
+                        <div className="md:col-span-2">
+                            <MagneticButton distance={0.5}>
+                                <button type="submit" className="w-full bg-begros-blue hover:bg-begros-darkblue text-white py-3 rounded-full font-semibold transition duration-300 flex items-center justify-center gap-2">
+                                    <Send size={20} /> {t('quotation.submit')}
+                                </button>
+                            </MagneticButton>
+                        </div>
+                    </form>
                 </div>
             </section>
 
             {/* ==================== RESOURCES SECTION ==================== */}
             <section className="py-20 bg-white">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <h2 className="text-4xl font-bold text-center text-begros-darkblue mb-12">
-                        Ressources opérationnelles pour l'Afrique Centrale
-                    </h2>
-
+                    <h2 className="text-4xl font-bold text-center text-begros-darkblue mb-12">{t('resources.title')}</h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        {/* Ressource 1 */}
                         <div className="bg-gradient-to-r from-begros-blue to-begros-darkblue text-white rounded-lg p-8 hover:shadow-lg transition duration-300">
                             <div className="flex items-start justify-between">
                                 <div className="flex-1">
                                     <div className="flex items-center gap-3 mb-4">
                                         <Download size={28} />
-                                        <h3 className="text-2xl font-bold">Brief opérationnel Cameroun</h3>
+                                        <h3 className="text-2xl font-bold">{t('resources.res1Title')}</h3>
                                     </div>
-                                    <p className="text-gray-200 mb-4">
-                                        Documentation complète incluant procédures d'approche, données aéroportuaires et contacts locaux.
-                                    </p>
+                                    <p className="text-gray-200 mb-4">{t('resources.res1Desc')}</p>
                                     <MagneticButton distance={0.5}>
                                         <button className="bg-begros-orange hover:bg-orange-600 text-white px-6 py-2 rounded-full font-semibold transition duration-300">
-                                            Télécharger PDF
+                                            {t('resources.download')}
                                         </button>
                                     </MagneticButton>
                                 </div>
                             </div>
                         </div>
-
-                        {/* Ressource 2 */}
                         <div className="bg-gradient-to-r from-begros-lightblue to-begros-blue text-white rounded-lg p-8 hover:shadow-lg transition duration-300">
                             <div className="flex items-start justify-between">
                                 <div className="flex-1">
                                     <div className="flex items-center gap-3 mb-4">
                                         <Download size={28} />
-                                        <h3 className="text-2xl font-bold">Guide des aéroports CEMAC</h3>
+                                        <h3 className="text-2xl font-bold">{t('resources.res2Title')}</h3>
                                     </div>
-                                    <p className="text-gray-200 mb-4">
-                                        Guide complet des aéroports de la région avec services disponibles et tarifs.
-                                    </p>
+                                    <p className="text-gray-200 mb-4">{t('resources.res2Desc')}</p>
                                     <MagneticButton distance={0.5}>
                                         <button className="bg-begros-orange hover:bg-orange-600 text-white px-6 py-2 rounded-full font-semibold transition duration-300">
-                                            Télécharger PDF
+                                            {t('resources.download')}
                                         </button>
                                     </MagneticButton>
                                 </div>
@@ -293,139 +522,99 @@ export default function Home() {
                 </div>
             </section>
 
-            {/* ==================== CONTACT SECTION ==================== */}
-            <section id="contact" className="py-20 bg-gray-50">
+            {/* ==================== DOCUMENTS SECTION ==================== */}
+            <section id="documents" className="py-20 bg-gray-50">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <h2 className="text-4xl font-bold text-center text-begros-darkblue mb-12">
-                        Prêt à décoller ? Contactez notre Ops Desk 24/7
-                    </h2>
-
+                    <div className="text-center mb-12">
+                        <h2 className="text-4xl font-bold text-begros-darkblue mb-4">{t('documents.title')}</h2>
+                        <p className="text-lg text-gray-600">{t('documents.subtitle')}</p>
+                    </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        {/* Infos de Contact */}
-                        <div className="bg-begros-darkblue text-white rounded-lg p-8">
-                            <h3 className="text-2xl font-bold mb-8">Operations Desk</h3>
+                        <div className="bg-white rounded-lg p-8 shadow-md hover:shadow-lg transition duration-300">
+                            <FileText size={32} className="text-begros-orange mb-4" />
+                            <h3 className="text-xl font-bold text-begros-darkblue mb-2">{t('documents.guideTitle')}</h3>
+                            <p className="text-gray-600 mb-6">{t('documents.guideDesc')}</p>
+                            <MagneticButton distance={0.5}>
+                                <a href={t('documents.guideFile')} className="inline-flex items-center gap-2 bg-begros-orange hover:bg-orange-600 text-white px-6 py-2 rounded-full font-semibold transition duration-300">
+                                    <Download size={18} /> {t('documents.download')}
+                                </a>
+                            </MagneticButton>
+                        </div>
+                        <div className="bg-white rounded-lg p-8 shadow-md opacity-80">
+                            <FileText size={32} className="text-gray-400 mb-4" />
+                            <h3 className="text-xl font-bold text-begros-darkblue mb-2">{t('documents.agreementTitle')}</h3>
+                            <p className="text-gray-600 mb-6">{t('documents.agreementDesc')}</p>
+                            <span className="inline-block bg-gray-200 text-gray-600 px-6 py-2 rounded-full font-semibold">
+                                {t('documents.comingSoon')}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
+            {/* ==================== CONTACT SECTION ==================== */}
+            <section id="contact" className="py-20 bg-white">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 className="text-4xl font-bold text-center text-begros-darkblue mb-12">{t('contact.title')}</h2>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div className="bg-begros-darkblue text-white rounded-lg p-8">
+                            <h3 className="text-2xl font-bold mb-8">{t('contact.opsDesk')}</h3>
                             <div className="space-y-6">
                                 <div className="flex gap-4 items-start">
                                     <Clock size={24} className="flex-shrink-0 text-begros-lightblue" />
                                     <div>
-                                        <p className="font-semibold">Disponibilité</p>
-                                        <p className="text-gray-200">24 heures / 7 jours par semaine</p>
+                                        <p className="font-semibold">{t('contact.availability')}</p>
+                                        <p className="text-gray-200">{t('contact.availabilityValue')}</p>
                                     </div>
                                 </div>
-
                                 <div className="flex gap-4 items-start">
                                     <Phone size={24} className="flex-shrink-0 text-begros-orange" />
                                     <div>
-                                        <p className="font-semibold">Téléphone</p>
+                                        <p className="font-semibold">{t('contact.phone')}</p>
                                         <p className="text-gray-200">(+237) 677-98-89-29</p>
                                     </div>
                                 </div>
-
                                 <div className="flex gap-4 items-start">
                                     <Mail size={24} className="flex-shrink-0 text-begros-orange" />
                                     <div>
-                                        <p className="font-semibold">Email</p>
+                                        <p className="font-semibold">{t('contact.email')}</p>
                                         <p className="text-gray-200">Ops@begros-group.com</p>
                                     </div>
                                 </div>
-
                                 <div className="flex gap-4 items-start">
                                     <MapPin size={24} className="flex-shrink-0 text-begros-lightblue" />
                                     <div>
-                                        <p className="font-semibold">Adresse</p>
-                                        <p className="text-gray-200">
-                                            Yaoundé, Tsinga<br/>
-                                            Cameroun, Afrique Centrale
-                                        </p>
+                                        <p className="font-semibold">{t('contact.address')}</p>
+                                        <p className="text-gray-200" style={{ whiteSpace: 'pre-line' }}>{t('contact.addressValue')}</p>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        {/* Formulaire de Contact */}
-                        <form onSubmit={handleFormSubmit} className="bg-white rounded-lg p-8 shadow-lg">
+                        <form onSubmit={handleContactSubmit} className="bg-white rounded-lg p-8 shadow-lg border border-gray-100">
                             <div className="mb-6">
-                                <label className="block text-sm font-semibold text-begros-darkblue mb-2">
-                                    Nom complet
-                                </label>
-                                <input
-                                    type="text"
-                                    name="name"
-                                    value={formData.name}
-                                    onChange={handleFormChange}
-                                    required
-                                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-begros-orange"
-                                    placeholder="Votre nom"
-                                />
+                                <label className="block text-sm font-semibold text-begros-darkblue mb-2">{t('contact.formName')}</label>
+                                <input type="text" name="name" value={contactData.name} onChange={handleContactChange} required placeholder={t('contact.formNamePh')} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-begros-orange" />
                             </div>
-
                             <div className="mb-6">
-                                <label className="block text-sm font-semibold text-begros-darkblue mb-2">
-                                    Email
-                                </label>
-                                <input
-                                    type="email"
-                                    name="email"
-                                    value={formData.email}
-                                    onChange={handleFormChange}
-                                    required
-                                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-begros-orange"
-                                    placeholder="votre@email.com"
-                                />
+                                <label className="block text-sm font-semibold text-begros-darkblue mb-2">{t('contact.formEmail')}</label>
+                                <input type="email" name="email" value={contactData.email} onChange={handleContactChange} required placeholder={t('contact.formEmailPh')} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-begros-orange" />
                             </div>
-
                             <div className="mb-6">
-                                <label className="block text-sm font-semibold text-begros-darkblue mb-2">
-                                    Téléphone
-                                </label>
-                                <input
-                                    type="tel"
-                                    name="phone"
-                                    value={formData.phone}
-                                    onChange={handleFormChange}
-                                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-begros-orange"
-                                    placeholder="+237 6XX-XX-XX-XX"
-                                />
+                                <label className="block text-sm font-semibold text-begros-darkblue mb-2">{t('contact.formPhone')}</label>
+                                <input type="tel" name="phone" value={contactData.phone} onChange={handleContactChange} placeholder={t('contact.formPhonePh')} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-begros-orange" />
                             </div>
-
                             <div className="mb-6">
-                                <label className="block text-sm font-semibold text-begros-darkblue mb-2">
-                                    Sujet
-                                </label>
-                                <input
-                                    type="text"
-                                    name="subject"
-                                    value={formData.subject}
-                                    onChange={handleFormChange}
-                                    required
-                                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-begros-orange"
-                                    placeholder="Sujet de votre demande"
-                                />
+                                <label className="block text-sm font-semibold text-begros-darkblue mb-2">{t('contact.formSubject')}</label>
+                                <input type="text" name="subject" value={contactData.subject} onChange={handleContactChange} required placeholder={t('contact.formSubjectPh')} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-begros-orange" />
                             </div>
-
                             <div className="mb-8">
-                                <label className="block text-sm font-semibold text-begros-darkblue mb-2">
-                                    Message
-                                </label>
-                                <textarea
-                                    name="message"
-                                    value={formData.message}
-                                    onChange={handleFormChange}
-                                    required
-                                    rows="5"
-                                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-begros-orange"
-                                    placeholder="Décrivez votre demande..."
-                                />
+                                <label className="block text-sm font-semibold text-begros-darkblue mb-2">{t('contact.formMessage')}</label>
+                                <textarea name="message" value={contactData.message} onChange={handleContactChange} required rows="5" placeholder={t('contact.formMessagePh')} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-begros-orange" />
                             </div>
-
                             <MagneticButton distance={0.5}>
-                                <button
-                                    type="submit"
-                                    className="w-full bg-begros-orange hover:bg-orange-600 text-white py-3 rounded-full font-semibold transition duration-300 flex items-center justify-center gap-2"
-                                >
-                                    <Send size={20} />
-                                    Envoyer le message
+                                <button type="submit" className="w-full bg-begros-orange hover:bg-orange-600 text-white py-3 rounded-full font-semibold transition duration-300 flex items-center justify-center gap-2">
+                                    <Send size={20} /> {t('contact.send')}
                                 </button>
                             </MagneticButton>
                         </form>
