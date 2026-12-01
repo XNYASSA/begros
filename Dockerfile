@@ -29,7 +29,7 @@ WORKDIR /var/www/html
 COPY --from=vendor /app /var/www/html
 COPY --from=assets /app/public/build /var/www/html/public/build
 
-RUN mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views storage/logs database \
+RUN mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views storage/logs database/data \
     && chown -R www-data:www-data storage bootstrap/cache database public \
     && chmod -R 775 storage bootstrap/cache database public
 
