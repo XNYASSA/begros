@@ -30,6 +30,14 @@ export default function AuthenticatedLayout({ header, children }) {
                                 >
                                     Dashboard
                                 </NavLink>
+                                {user.role === 'super_admin' && (
+                                    <NavLink
+                                        href={route('admins.index')}
+                                        active={route().current('admins.index')}
+                                    >
+                                        Administrateurs
+                                    </NavLink>
+                                )}
                             </div>
                         </div>
 
@@ -134,6 +142,14 @@ export default function AuthenticatedLayout({ header, children }) {
                         >
                             Dashboard
                         </ResponsiveNavLink>
+                        {user.role === 'super_admin' && (
+                            <ResponsiveNavLink
+                                href={route('admins.index')}
+                                active={route().current('admins.index')}
+                            >
+                                Administrateurs
+                            </ResponsiveNavLink>
+                        )}
                     </div>
 
                     <div className="border-t border-gray-200 pb-1 pt-4">
