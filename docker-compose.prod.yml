@@ -1,20 +1,4 @@
 services:
-  caddy:
-    image: caddy:2-alpine
-    container_name: begros_caddy
-    restart: unless-stopped
+  web:
     ports:
-      - "80:80"
-      - "443:443"
-    volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile
-      - caddy_data:/data
-      - caddy_config:/config
-    depends_on:
-      - web
-    networks:
-      - begros_net
-
-volumes:
-  caddy_data:
-  caddy_config:
+      - "127.0.0.1:8081:80"
