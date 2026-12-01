@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\HotelBooking;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Log;
@@ -20,6 +21,8 @@ class HotelBookingController extends Controller
             'guests' => 'required|integer|min:1|max:50',
             'notes' => 'nullable|string|max:2000',
         ]);
+
+        HotelBooking::create($validated);
 
         try {
             $opsEmail = config('mail.ops_email', 'nyassaxavier@gmail.com');

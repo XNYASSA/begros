@@ -18,26 +18,9 @@ Route::post('/hotel-booking', [App\Http\Controllers\HotelBookingController::clas
 // Quotation request
 Route::post('/quotation', [App\Http\Controllers\QuotationController::class, 'store'])->name('quotation.store');
 
-// Test route - vérifie que les données arrivent bien
-Route::post('/contact-test', function (\Illuminate\Http\Request $request) {
-    $validated = $request->validate([
-        'name' => 'required|string|max:255',
-        'email' => 'required|email|max:255',
-        'phone' => 'nullable|string|max:20',
-        'subject' => 'required|string|max:255',
-        'message' => 'required|string|max:5000',
-    ]);
-
-    return response()->json([
-        'success' => true,
-        'message' => 'Test réussi ! Données bien reçues.',
-        'data' => $validated,
-    ]);
-});
-
-Route::get('/dashboard', function () {
-    return Inertia::render('Dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/dashboard', [App\Http\Controllers\DashboardController::class, 'index'])
+    ->middleware(['auth'])
+    ->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

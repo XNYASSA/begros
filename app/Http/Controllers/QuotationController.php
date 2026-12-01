@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\QuotationRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Log;
@@ -20,6 +21,8 @@ class QuotationController extends Controller
             'budget' => 'nullable|string|max:100',
             'special_requests' => 'nullable|string|max:3000',
         ]);
+
+        QuotationRequest::create($validated);
 
         try {
             $opsEmail = config('mail.ops_email', 'nyassaxavier@gmail.com');
