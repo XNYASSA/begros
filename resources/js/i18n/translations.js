@@ -16,7 +16,7 @@ export const translations = {
             slide2Subtitle: 'Service de classe mondiale en Afrique',
             slide3Title: 'Fiabilité garantie',
             slide3Subtitle: 'Support 24/7 pour vos opérations aériennes',
-            start: 'Commencer',
+            start: 'Demander un service',
             learnMore: 'En savoir plus',
         },
         reassurance: {
@@ -302,7 +302,7 @@ export const translations = {
             slide2Subtitle: 'World-class service across Africa',
             slide3Title: 'Guaranteed reliability',
             slide3Subtitle: '24/7 support for your flight operations',
-            start: 'Get Started',
+            start: 'Request a Service',
             learnMore: 'Learn More',
         },
         reassurance: {

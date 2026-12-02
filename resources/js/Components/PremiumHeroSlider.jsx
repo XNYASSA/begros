@@ -235,22 +235,24 @@ export default function PremiumHeroSlider() {
                                 className="flex flex-col sm:flex-row gap-4 justify-center items-center"
                             >
                                 <MagneticButton distance={0.5}>
-                                    <motion.button
+                                    <motion.a
+                                        href="#quotation"
                                         whileHover={{ scale: 1.05 }}
                                         whileTap={{ scale: 0.95 }}
-                                        className="bg-begros-orange hover:bg-orange-600 text-white px-8 py-4 rounded-full font-semibold transition duration-300 text-lg shadow-lg hover:shadow-xl"
+                                        className="inline-block bg-begros-orange hover:bg-orange-600 text-white px-8 py-4 rounded-full font-semibold transition duration-300 text-lg shadow-lg hover:shadow-xl"
                                     >
                                         {t('hero.start')}
-                                    </motion.button>
+                                    </motion.a>
                                 </MagneticButton>
                                 <MagneticButton distance={0.5}>
-                                    <motion.button
+                                    <motion.a
+                                        href="#services"
                                         whileHover={{ scale: 1.05 }}
                                         whileTap={{ scale: 0.95 }}
-                                        className="border-2 border-white hover:bg-white hover:text-begros-darkblue text-white px-8 py-4 rounded-full font-semibold transition duration-300 backdrop-blur-sm"
+                                        className="inline-block border-2 border-white hover:bg-white hover:text-begros-darkblue text-white px-8 py-4 rounded-full font-semibold transition duration-300 backdrop-blur-sm"
                                     >
                                         {t('hero.learnMore')}
-                                    </motion.button>
+                                    </motion.a>
                                 </MagneticButton>
                             </motion.div>
                         </div>
